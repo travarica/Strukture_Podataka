@@ -94,24 +94,24 @@ Cvor* obrisi(Cvor *root, int vrijednost)
     }
     else
     {
-        if (root->left == NULL && root->right == NULL)
+        if (root->left == NULL && root->right == NULL) //nema djece
         {
             free(root);
             return NULL;
         }
-        else if (root->left == NULL)
+        else if (root->left == NULL) //jedno dite
         {
             Cvor *desni = root->right;
             free(root);
             return desni;
         }
-        else if (root->right == NULL)
+        else if (root->right == NULL) // jedno dite
         {
             Cvor *lijevi = root->left;
             free(root);
             return lijevi;
         }
-        else
+        else  //oboje dijece
         {
             Cvor *nasljednik = pronadiMin(root->right);
             root->vrijednost = nasljednik->vrijednost;
